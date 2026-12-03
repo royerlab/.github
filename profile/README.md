@@ -264,7 +264,7 @@ All our preprints are also collected in [royerlab/preprints](https://github.com/
 
 ## About napari
 
-The [napari](https://github.com/napari) organisation and repositories were created by Loic, who started the project with [Juan Nunez-Iglesias](https://github.com/jni). Loic is no longer an active maintainer: napari has taken on a bright life of its own and is maintained by a vibrant, talented team of core developers, the best possible outcome.
+The [napari](https://github.com/napari) organisation and repositories were created by Loic, who started the project with [Juan Nunez-Iglesias](https://github.com/jni). Juan tells the story of its birth in [*Introducing napari: a fast n-dimensional image viewer in Python*](https://ilovesymposia.com/2019/10/24/introducing-napari-a-fast-n-dimensional-image-viewer-in-python/) (2019). Loic is no longer an active maintainer: napari has taken on a bright life of its own and is maintained by a vibrant, talented team of core developers, the best possible outcome.
 
 ## About Biohub
 
@@ -274,11 +274,14 @@ The [napari](https://github.com/napari) organisation and repositories were creat
 
 The organisation is maintained by [Loic Royer](https://github.com/royerloic) and the team. For a bug report or a question about a project, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
 
-Interested in working with us? See our [job openings](https://biohub.org/careers/). Lab news is posted on [X (@loicaroyer)](https://x.com/loicaroyer) and [Bluesky (@loicaroyer.bsky.social)](https://bsky.app/profile/loicaroyer.bsky.social).
+Interested in working with## History
 
-## History
+Some repositories here predate Loic joining Biohub as a group leader. Earlier projects from Loic's postdoc years at [MPI-CBG](https://www.mpi-cbg.de/) (with [Gene Myers](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader)) and [HHMI Janelia](https://www.janelia.org/) (with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller)) live in other organisations:
 
-Some repositories here predate Loic joining Biohub as a group leader. Other organisations created during Loic's postdoc years:
-
-- [ClearVolume](https://github.com/ClearVolume): real-time 3D visualisation for light-sheet microscopes ([Nature Methods 2015](https://www.nature.com/articles/nmeth.3372)), from the [Myers lab](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader) at [MPI-CBG](https://www.mpi-cbg.de/).
-- [AutoPilot](https://github.com/MicroscopeAutoPilot): adaptive light-sheet microscopy ([Nature Biotechnology 2016](https://www.nature.com/articles/nbt.3708)), in collaboration with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller) at [HHMI Janelia](https://www.janelia.org/).
+- [ClearVolume](https://github.com/ClearVolume/clearvolume): real-time 3D visualisation for light-sheet microscopes ([Nature Methods 2015](https://doi.org/10.1038/nmeth.3372)). The same organisation holds its GPU and memory libraries: [ClearCL](https://github.com/ClearVolume/clearcl) (an object-oriented OpenCL API, later the foundation of CLIJ), [CoreMem](https://github.com/ClearVolume/coremem), [ClearGL](https://github.com/ClearVolume/cleargl), and [ClearCUDA](https://github.com/ClearVolume/clearcuda).
+- [AutoPilot](https://github.com/MicroscopeAutoPilot/autopilot): adaptive light-sheet microscopy that keeps long time-lapses in focus as embryos grow ([Nature Biotechnology 2016](https://doi.org/10.1038/nbt.3708)).
+- [CARE / CSBDeep](https://github.com/CSBDeep/CSBDeep): content-aware image restoration with deep learning ([Nature Methods 2018](https://doi.org/10.1038/s41592-018-0216-7)), with the Myers and Jug labs.
+- [CLIJ](https://github.com/clij/clij): GPU-accelerated image processing for Fiji, built on ClearCL with Robert Haase ([Nature Methods 2020](https://doi.org/10.1038/s41592-019-0650-1)), today continued as [clEsperanto](https://github.com/clEsperanto).
+- [sqeazy](https://github.com/sqeazy/sqeazy): fast, flexible compression for volumetric microscopy data.
+- [Parallel Hierarchies](https://github.com/ParallelHierarchies/ParallelHierarchies): a visualisation for cross-tabulating hierarchical categorical data ([Computers & Graphics 2018](https://doi.org/10.1016/j.cag.2018.07.009)).
+- Microscope-control components from the ClearControl era, still in this organisation: Java bindings for hardware ([aptj](https://github.com/royerlab/aptj), [dmp40j](https://github.com/royerlab/dmp40j), [mirao52j](https://github.com/royerlab/mirao52j), [asdkj](https://github.com/royerlab/asdkj)), [turbojpegj](https://github.com/royerlab/turbojpegj), [EasyScopy](https://github.com/royerlab/easyscopy), and [pysimbryo](https://github.com/royerlab/pysimbryo). Their successor is [OpenSimView](https://github.com/royerlab/opensimview).
