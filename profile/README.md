@@ -264,7 +264,7 @@ All our preprints are also collected in [royerlab/preprints](https://github.com/
 
 ## About napari
 
-The [napari](https://github.com/napari) organisation and repositories were created by Loic when he started the project with [Juan Nunez-Iglesias](https://github.com/jni). Loic is no longer an active maintainer: napari has taken on a bright life of its own and is maintained by a vibrant, talented team of core developers, the best possible outcome.
+The [napari](https://github.com/napari) organisation and repositories were created by Loic, who started the project with [Juan Nunez-Iglesias](https://github.com/jni). Loic is no longer an active maintainer: napari has taken on a bright life of its own and is maintained by a vibrant, talented team of core developers, the best possible outcome.
 
 ## About Biohub
 
@@ -272,13 +272,13 @@ The [napari](https://github.com/napari) organisation and repositories were creat
 
 ## Contact us
 
-The organisation is maintained by [Loic Royer](https://github.com/royerloic) and [Jordão Bragantini](https://github.com/JoOkuma). For a bug report or a question about a project, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
+The organisation is maintained by [Loic Royer](https://github.com/royerloic) and the team. For a bug report or a question about a project, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
 
 Interested in working with us? See our [job openings](https://biohub.org/careers/). Lab news is posted on [X (@loicaroyer)](https://x.com/loicaroyer) and [Bluesky (@loicaroyer.bsky.social)](https://bsky.app/profile/loicaroyer.bsky.social).
 
 ## History
 
-Some repositories here predate Loic joining Biohub as a group leader. Other organisations created by Loic during his postdoc years:
+Some repositories here predate Loic joining Biohub as a group leader. Other organisations created during Loic's postdoc years:
 
 - [ClearVolume](https://github.com/ClearVolume): real-time 3D visualisation for light-sheet microscopes ([Nature Methods 2015](https://www.nature.com/articles/nmeth.3372)), from the [Myers lab](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader) at [MPI-CBG](https://www.mpi-cbg.de/).
 - [AutoPilot](https://github.com/MicroscopeAutoPilot): adaptive light-sheet microscopy ([Nature Biotechnology 2016](https://www.nature.com/articles/nbt.3708)), in collaboration with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller) at [HHMI Janelia](https://www.janelia.org/).
