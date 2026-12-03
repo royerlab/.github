@@ -1,9 +1,12 @@
-![Royer Lab, CZ Biohub SF](https://github.com/royerlab/.github/blob/main/zebrafish_onblack.jpg)
-![Royer Lab, CZ Biohub SF](https://github.com/royerlab/.github/blob/main/RoyerLabGithubHeader.png)
+<p align="right"><a href="https://biohub.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/royerlab/.github/main/assets/biohub-logo-white.svg"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/biohub-logo-black.svg" height="64" alt="Biohub"></picture></a></p>
 
-The [Royer Lab](https://royerlab.org) at the [Chan Zuckerberg Biohub San Francisco](https://www.czbiohub.org/sf/) is a pluridisciplinary team of computer scientists, optical engineers, and biologists. Our goal is to build a time-resolved, multidimensional [atlas of vertebrate development using zebrafish as a model organism](https://zebrahub.org). To get there, we design and build state-of-the-art light-sheet microscopes, and develop deep learning–based methods to process, analyse, track, and visualise the data they produce.
+![Zebrafish embryo imaged in the Royer Lab](https://github.com/royerlab/.github/blob/main/zebrafish_onblack.jpg)
 
-This organisation is a satellite of the main [CZ Biohub SF organisation](https://github.com/czbiohub-sf/) and hosts the open-source projects developed by members of the lab. Everything here is free to use; most projects are on PyPI, and many come with a paper.
+# Royer Lab
+
+The [Royer Lab](https://royerlab.org) at [Biohub](https://biohub.org), San Francisco, is a pluridisciplinary team of computer scientists, optical engineers, and biologists. Our goal is to build a time-resolved, multidimensional [atlas of vertebrate development using zebrafish as a model organism](https://zebrahub.org). To get there, we design and build state-of-the-art light-sheet microscopes, and develop deep learning–based methods to process, analyse, track, and visualise the data they produce.
+
+This organisation is a satellite of [Biohub's main GitHub organisation](https://github.com/czbiohub-sf/) and hosts the open-source projects developed by members of the lab. Everything here is free to use; most projects are on PyPI, and many come with a paper.
 
 **Jump to:** [Cell tracking](#-cell-tracking--lineages) · [Visualisation](#-visualisation-in-the-browser) · [AI for image analysis](#-ai-for-image-analysis) · [Image restoration](#-image-restoration) · [Microscopes](#-microscopes--lab-automation) · [Big-data processing](#-big-image-data) · [Atlases](#-atlases--biology) · [Utilities](#-utilities) · [Papers](#-papers)
 
@@ -263,19 +266,19 @@ All our preprints are also collected in [royerlab/preprints](https://github.com/
 
 The [napari](https://github.com/napari) organisation and repositories were created by Loic when he started the project with [Juan Nunez-Iglesias](https://github.com/jni). Loic is no longer an active maintainer: napari has taken on a bright life of its own and is maintained by a vibrant, talented team of core developers, the best possible outcome.
 
-## About CZ Biohub SF
+## About Biohub
 
-[The Chan Zuckerberg Biohub San Francisco](https://czbiohub.org/sf) is a nonprofit research institute that aims to understand the mechanisms of disease and develop new technologies that lead to effective therapies. It brings together leading academic institutions in the San Francisco Bay Area with Biohub's own team, and makes [its tools and technologies](https://www.czbiohub.org/tools/) available to scientists worldwide, free of charge.
+[Biohub](https://biohub.org) is a nonprofit research institute whose mission is to cure or prevent all disease, by combining frontier AI with frontier biology. Biohub has sites in San Francisco, Chicago, and New York, and makes [its tools and AI models](https://biohub.org/ai-models/) available to scientists worldwide, free of charge.
 
 ## Contact us
 
 The organisation is maintained by [Loic Royer](https://github.com/royerloic) and [Jordão Bragantini](https://github.com/JoOkuma). For a bug report or a question about a project, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
 
-Interested in working with us? See our [job openings](https://www.czbiohub.org/careers/). Lab news is posted on [X (@loicaroyer)](https://x.com/loicaroyer) and [Bluesky (@loicaroyer.bsky.social)](https://bsky.app/profile/loicaroyer.bsky.social).
+Interested in working with us? See our [job openings](https://biohub.org/careers/). Lab news is posted on [X (@loicaroyer)](https://x.com/loicaroyer) and [Bluesky (@loicaroyer.bsky.social)](https://bsky.app/profile/loicaroyer.bsky.social).
 
 ## History
 
-Some repositories here predate Loic joining CZ Biohub SF as a group leader. Other organisations created by Loic during his postdoc years:
+Some repositories here predate Loic joining Biohub as a group leader. Other organisations created by Loic during his postdoc years:
 
 - [ClearVolume](https://github.com/ClearVolume): real-time 3D visualisation for light-sheet microscopes ([Nature Methods 2015](https://www.nature.com/articles/nmeth.3372)), from the [Myers lab](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader) at [MPI-CBG](https://www.mpi-cbg.de/).
 - [AutoPilot](https://github.com/MicroscopeAutoPilot): adaptive light-sheet microscopy ([Nature Biotechnology 2016](https://www.nature.com/articles/nbt.3708)), in collaboration with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller) at [HHMI Janelia](https://www.janelia.org/).
