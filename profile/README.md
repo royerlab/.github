@@ -274,7 +274,9 @@ The [napari](https://github.com/napari) organisation and repositories were creat
 
 The organisation is maintained by [Loic Royer](https://github.com/royerloic) and the team. For a bug report or a question about a project, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
 
-Interested in working with## History
+Interested in working with us? See our [job openings](https://biohub.org/careers/). Lab news is posted on [LinkedIn](https://www.linkedin.com/in/loicaroyer/), [Bluesky](https://bsky.app/profile/loicaroyer.bsky.social), [X](https://x.com/loicaroyer), and [Threads](https://www.threads.com/@royerloic).
+
+## History
 
 Some repositories here predate Loic joining Biohub as a group leader. Earlier projects from Loic's postdoc years at [MPI-CBG](https://www.mpi-cbg.de/) (with [Gene Myers](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader)) and [HHMI Janelia](https://www.janelia.org/) (with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller)) live in other organisations:
 
