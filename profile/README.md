@@ -70,7 +70,7 @@ This organisation is a satellite of [Biohub's main GitHub organisation](https://
 <td width="50%" valign="top">
 <a href="https://github.com/royerlab/luxar"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/luxar.jpg" width="420" alt="Luxar"></a><br>
 <b><a href="https://github.com/royerlab/luxar">Luxar</a></b>: compile arbitrarily large n-dimensional scenes (points, lines, meshes, and volumes fitted as Gaussian splats) and stream them to any browser. A 3.6 GB light-sheet stack becomes 2 MB.<br>
-<sub><a href="https://demos.luxarviewer.dev">live demos</a> · <a href="https://royerlab.github.io/luxar/">docs</a> · <code>pip install luxar</code> · 📝 <a href="https://doi.org/10.5281/zenodo.22912049">preprint</a></sub>
+<sub><a href="https://demos.luxarviewer.dev">live demos</a> · <a href="https://royerlab.github.io/luxar/">docs</a> · <code>pip install luxar</code> · 📝 <a href="https://doi.org/10.64898/2026.09.22.753676">preprint</a></sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/royerlab/inTRACKtive"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/intracktive.jpg" width="420" alt="inTRACKtive"></a><br>
@@ -215,7 +215,7 @@ This organisation is a satellite of [Biohub's main GitHub organisation](https://
 <td width="50%" valign="top">
 <a href="https://github.com/royerlab/tfm-perturbation"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/tfm-perturbation.png" width="420" alt="tfm-perturbation"></a><br>
 <b><a href="https://github.com/royerlab/tfm-perturbation">tfm-perturbation</a></b>: tabular foundation models (TabICL, TabPFN) for predicting how cells respond to genetic perturbations, including in cell types never seen in training.<br>
-<sub><a href="https://github.com/royerlab/tfm-perturbation">repo</a></sub>
+<sub>📝 <a href="https://doi.org/10.64898/2026.06.28.735106">preprint</a></sub>
 </td>
 <td width="50%" valign="top"></td>
 </tr>
@@ -244,7 +244,8 @@ This organisation is a satellite of [Biohub's main GitHub organisation](https://
 
 Published version first, then the preprint, which often has more detail.
 
-- **Luxar**: Royer L.A. (2026). *Luxar: Gaussian splatting for microscopy and scalable interactive web visualisation of multidimensional scientific data.* [📝 preprint (Zenodo)](https://doi.org/10.5281/zenodo.22912049)
+- **Luxar**: Royer L.A. (2026). *Luxar: Gaussian splatting for microscopy and scalable interactive web visualisation of multidimensional scientific data.* [📝 bioRxiv](https://doi.org/10.64898/2026.09.22.753676) · [📝 Zenodo](https://doi.org/10.5281/zenodo.22912049)
+- **tfm-perturbation**: Palla G., Hillsley A., Kim Y.-J., Royer L.A. (2026). *Tabular Foundation Models Are Competitive Cellular Perturbation Predictors Across Biological Scales.* [📝 bioRxiv](https://doi.org/10.64898/2026.06.28.735106)
 - **CellTrack-Bench**: Theodoro I., Bragantini J., Royer L.A. (2026). *CellTrack-Bench: Microscopic Cell Tracking Benchmark for Vision–Language Models.* [📝 arXiv](https://arxiv.org/abs/2610.31566)
 - **HOCT**: Bragantini J., Theodoro I., Royer L.A. (2026). *Higher-Order Cell Tracking Transformer.* [📝 arXiv](https://arxiv.org/abs/2607.11754)
 - **Ultrack**: Bragantini J. et al. (2025). *Ultrack: pushing the limits of cell tracking across biological scales.* **Nature Methods**. [📄 paper](https://doi.org/10.1038/s41592-025-02778-0) · [📝 bioRxiv](https://doi.org/10.1101/2024.09.02.610652)
@@ -258,7 +259,7 @@ Published version first, then the preprint, which often has more detail.
 - **SSI**: Kobayashi H., Solak A.C., Batson J., Royer L.A. (2020). *Image Deconvolution via Noise-Tolerant Self-Supervised Inversion.* [📝 arXiv](https://arxiv.org/abs/2006.06156)
 - **Noise2Self**: Batson J., Royer L.A. (2019). *Noise2Self: Blind Denoising by Self-Supervision.* **ICML 2019**. [📄 paper](https://proceedings.mlr.press/v97/batson19a.html) · [📝 arXiv](https://arxiv.org/abs/1901.11365)
 
-All our preprints are also collected in [royerlab/preprints](https://github.com/royerlab/preprints).
+The full list of our preprints (23 and counting), with PDF copies, is in [royerlab/preprints](https://github.com/royerlab/preprints).
 
 ---
 
