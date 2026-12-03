@@ -1,55 +1,273 @@
 ![Royer Lab, CZ Biohub SF](https://github.com/royerlab/.github/blob/main/zebrafish_onblack.jpg)
 ![Royer Lab, CZ Biohub SF](https://github.com/royerlab/.github/blob/main/RoyerLabGithubHeader.png)
 
-The [Royer Lab](https://royerlab.org) at the [Chan Zuckerberg Biohub San Francisco](https://www.czbiohub.org/sf/) is a pluridisciplinary team of computer scientists, optical engineers, and biologists. Our goal is to build a time-resolved, multidimensional [atlas of vertebrate development using zebrafish as a model organism](https://zebrahub.org). To attain this goal, we design, build, and implement novel state-of-the-art light-sheet microscopes, as well as deep learning–based image processing and analysis algorithms. 
+The [Royer Lab](https://royerlab.org) at the [Chan Zuckerberg Biohub San Francisco](https://www.czbiohub.org/sf/) is a pluridisciplinary team of computer scientists, optical engineers, and biologists. Our goal is to build a time-resolved, multidimensional [atlas of vertebrate development using zebrafish as a model organism](https://zebrahub.org). To get there, we design and build state-of-the-art light-sheet microscopes, and develop deep learning–based methods to process, analyse, track, and visualise the data they produce.
 
-This Github org is a satelite of the main [CZ Biohub repository](https://github.com/czbiohub-sf/) and is home to repositories actively developped by members of the Royer Lab on all these topics. Members of the Royer lab also maintain some projects in the main CZB SF [org](https://github.com/czbiohub-sf/).
+This organisation is a satellite of the main [CZ Biohub SF organisation](https://github.com/czbiohub-sf/) and hosts the open-source projects developed by members of the lab. Everything here is free to use; most projects are on PyPI, and many come with a paper.
 
-## Notable repositories:
+**Jump to:** [Cell tracking](#-cell-tracking--lineages) · [Visualisation](#-visualisation-in-the-browser) · [AI for image analysis](#-ai-for-image-analysis) · [Image restoration](#-image-restoration) · [Microscopes](#-microscopes--lab-automation) · [Big-data processing](#-big-image-data) · [Atlases](#-atlases--biology) · [Utilities](#-utilities) · [Papers](#-papers)
 
-- [Luxar](https://github.com/royerlab/luxar) is a high-performance system for compiling and interactively visualizing arbitrarily large, n-dimensional scientific scenes in the browser. You describe a scene once in Python — points, lines, triangle meshes, and image volumes fitted as Gaussian splats — and Luxar compiles it into a chunked, spatially indexed [Zarr](https://zarr.dev) archive that any static file host can serve and any WebGL2 browser can stream. Time, channel, or any other axis is a real dimension of the scene rather than a folder of frames, and the viewer fetches only the chunks the current view touches, so what remains at exploration time is bounded by your graphics card, screen, and network rather than by the size of the file. A key capability is fitting microscopy volumes to sparse oriented Gaussians shipped as geometry instead of voxels: a 3.6 GB light-sheet stack becomes 2 MB and a 400-timepoint time-lapse 81 MB, making terabyte-scale volumetric and time-lapse data explorable directly in a web browser with HDR rendering and progressive level-of-detail streaming. Luxar is Python-first and open source (BSD-3): install it with `pip install luxar`, browse [88 live demos](https://demos.luxarviewer.dev) with nothing to install, or read the [documentation](https://royerlab.github.io/luxar/).
+> 📄 *paper* links go to the published version; 📝 *preprint* links go to the preprint, often our longer "director's cut" with extra material.
 
-- [napari-chatgpt(Omega)](https://github.com/royerlab/napari-chatgpt) is a napari plugin that utilizes OpenAI's Large Language Model (LLM) called ChatGPT. It introduces an agent named Omega, which is aware of napari and capable of engaging in conversational image processing and analysis tasks. Omega utilizes the ChatGPT API through the [LangChain](https://github.com/hwchase17/langchain) Python library and [napari](napari.org). Omega demonstrates the potential of LLMs by performing tasks such as writing image processing code, creating napari widgets, correcting coding mistakes, conducting follow-up analysis, and controlling the napari viewer.
+---
 
-- [ultrack](https://github.com/royerlab/ultrack) is a cell-tracking Python package. It's one of the few packages that does joint segmentation and cell tracking using multiple segmentation hypotheses.  It leverages hierarchical segmentation and solves the tracking problem as an integer linear program (ILP) to optimize cell segmentation and lineage reconstruction jointly. This allows ultrack to be effective at tracking cells across large microscopy datasets containing millions of segmentation instances in terabyte-scale 3D+t datasets. Furthermore, it achieves competitive results with or without deep learning, bypassing the requirement for scarce 3D annotated data in the fluorescence microscopy field. The package provides utilities for computing the hierarchical segmentations from various inputs, optimizing the ILP tracking formulation, and exporting the results. It is designed to be computationally efficient and support out-of-memory processing of large datasets. You can read the preprint here: [Large-Scale Multi-Hypotheses Cell Tracking
-Using Ultrametric Contours Maps](https://arxiv.org/pdf/2308.04526.pdf).
+## 🧬 Cell tracking & lineages
 
-- [inTRACKtive](https://github.com/royerlab/intracktive) is a web-based tool designed for interactive visualization and sharing of large-scale 3D cell tracking datasets. It eliminates the need for software installations or local data downloads, making it easily accessible via modern web technologies. Built with TypeScript, React, and Three.js, inTRACKtive enables researchers to explore terabyte-scale microscopy datasets, perform virtual fate-mapping, and share interactive views through simple hyperlinks. A key feature is its integration with the [Virtual Embryo Zoo](https://virtual-embryo-zoo.sf.czbiohub.org), an online platform showcasing state-of-the-art light-sheet microscopy datasets of six model organisms. By leveraging a specialized Zarr-based format for efficient asynchronous data loading, inTRACKtive ensures seamless visualization of complex cell lineages. With its open-source framework, inTRACKtive provides a powerful and user-friendly solution for developmental biologists and microscopy researchers. You can read the preprint here: [A Web-Based Tool for Interactive Cell Tracking Visualization](https://www.biorxiv.org/content/10.1101/2024.10.18.618998v1).
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/ultrack"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/ultrack.jpg" width="420" alt="Ultrack"></a><br>
+<b><a href="https://github.com/royerlab/ultrack">Ultrack</a></b>: cell tracking and segmentation that weighs many segmentation hypotheses at once, scaling to terabyte 3D+t datasets with or without deep learning.<br>
+<sub><a href="https://royerlab.github.io/ultrack">docs</a> · 📄 <a href="https://doi.org/10.1038/s41592-025-02778-0">Nature Methods ’25</a> · 📝 <a href="https://doi.org/10.1101/2024.09.02.610652">preprint</a> · 📄 <a href="https://doi.org/10.1007/978-3-031-72986-7_3">ECCV ’24</a> · 📝 <a href="https://arxiv.org/abs/2308.04526">preprint</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/hoct"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/hoct.png" width="420" alt="HOCT"></a><br>
+<b><a href="https://github.com/royerlab/hoct">HOCT</a></b>: the Higher-Order Cell Tracking Transformer. Track cells from images and masks without writing code, then correct the result incrementally.<br>
+<sub><a href="https://royerlab.github.io/hoct/">docs</a> · <code>pip install hoct</code> · 📝 <a href="https://arxiv.org/abs/2607.11754">preprint</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/tracksdata"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/tracksdata.png" width="420" alt="tracksdata"></a><br>
+<b><a href="https://github.com/royerlab/tracksdata">tracksdata</a></b>: a shared graph data structure for multi-object tracking, with in-memory and SQL backends, standard node/edge operators, and solvers.<br>
+<sub><a href="https://royerlab.github.io/tracksdata/">docs</a> · <code>pip install tracksdata</code></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/trackedit"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/trackedit.jpg" width="420" alt="TrackEdit"></a><br>
+<b><a href="https://github.com/royerlab/trackedit">TrackEdit</a></b>: napari widgets to proofread, edit, and annotate Ultrack tracking results.<br>
+<sub><a href="https://github.com/royerlab/trackedit">repo</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/celltrack-bench"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/celltrack-bench.png" width="420" alt="CellTrack-Bench"></a><br>
+<b><a href="https://github.com/royerlab/celltrack-bench">CellTrack-Bench</a></b>: a benchmark that tests whether vision–language models can make the cell-tracking calls that specialised trackers get wrong.<br>
+<sub>📝 <a href="https://arxiv.org/abs/2610.31566">preprint</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/kaggle-cell-tracking-competition"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/kaggle.jpg" width="420" alt="Kaggle cell tracking baseline"></a><br>
+<b><a href="https://github.com/royerlab/kaggle-cell-tracking-competition">Cell Tracking During Development</a></b>: the baseline (3D U-Net + transformer linker) for our Kaggle competition on 3D+t tracking with sparse ground truth.<br>
+<sub><a href="https://kaggle.com/competitions/biohub-cell-tracking-during-development">competition</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/in-silico-fate-mapping"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/fate-mapping.jpg" width="420" alt="in silico fate mapping"></a><br>
+<b><a href="https://github.com/royerlab/in-silico-fate-mapping">in silico fate mapping</a></b>: a napari plugin that predicts where cells go (or came from) by advecting picked points through tracking data.<br>
+<sub><code>pip install in-silico-fate-mapping</code></sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
+</table>
 
-- [napari-segment-anything](https://github.com/royerlab/napari-segment-anything) is a napari plugin  is a napari plugin that integrates Meta's powerful [segment anything model (SAM)](https://github.com/facebookresearch/segment-anything) into the napari multi-dimensional image viewer. SAM is a promptable segmentation model that can generate high-quality masks for objects in an image given simple prompts like points or boxes. The napari-segment-anything plugin provides an interactive graphical user interface that allows users to easily select points or regions in an image and obtain the corresponding segmentation masks from SAM in real-time. This enables very rapid and user-friendly segmentation of objects in napari without needing any specialized training data. The plugin aims to make the most of both SAM's impressive few-shot segmentation capabilities and napari's rich interactive visualization and analysis environment.In other words, for non-napari users, a native Qt interface to SAM. 
+## 🌐 Visualisation in the browser
 
-- [DaXi](https://github.com/royerlab/daxi) - High-Resolution, Large Imaging Volume, and Multi-View Single Objective Light-Sheet Microscope. The DaXi microscope ([Yang et al.](https://doi.org/10.1038/s41592-022-01417-2)) is a novel single-objective light-sheet microscope design that provides high-resolution and larger volume imaging capabilities suitable for imaging living samples such as developing embryos. It offers a wider field of view, multi-view imaging, and higher throughput multi-well imaging via remote coverslip placement. The microscope achieves a resolution of 450 nm laterally and 2 μm axially over an imaging volume of 3,000 × 800 × 300 μm. The microscope has been successfully used to image various systems, including Drosophila egg chamber development, zebrafish whole-brain activity, and zebrafish embryonic development, up to nine embryos at a time. This repository has blueprints and source code.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/luxar"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/luxar.jpg" width="420" alt="Luxar"></a><br>
+<b><a href="https://github.com/royerlab/luxar">Luxar</a></b>: compile arbitrarily large n-dimensional scenes (points, lines, meshes, and volumes fitted as Gaussian splats) and stream them to any browser. A 3.6 GB light-sheet stack becomes 2 MB.<br>
+<sub><a href="https://demos.luxarviewer.dev">live demos</a> · <a href="https://royerlab.github.io/luxar/">docs</a> · <code>pip install luxar</code> · 📝 <a href="https://doi.org/10.5281/zenodo.22912049">preprint</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/inTRACKtive"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/intracktive.jpg" width="420" alt="inTRACKtive"></a><br>
+<b><a href="https://github.com/royerlab/inTRACKtive">inTRACKtive</a></b>: explore and share terabyte-scale 3D cell-tracking data in the browser, with no install and no download. It powers the <a href="https://virtual-embryo-zoo.sf.czbiohub.org">Virtual Embryo Zoo</a>.<br>
+<sub><a href="https://intracktive.sf.czbiohub.org">app</a> · 📄 <a href="https://doi.org/10.1038/s41592-025-02777-1">Nature Methods ’25</a> · 📝 <a href="https://doi.org/10.1101/2024.10.18.618998">preprint</a></sub>
+</td>
+</tr>
+</table>
 
-- [Aydin](https://github.com/royerlab/aydin) is a tool for image denoising that offers various algorithms and features such as self-supervised, auto-tuned, and unsupervised denoising, and can handle n-dimensional array-structured images with an arbitrary number of dimensions. It comes with a graphical user interface, command line interface, and API for custom coding and integration into scripts and applications. It also has a simplified napari plugin in development, and commercial use is allowed if pyside is used as the GUI backend.
+## 🤖 AI for image analysis
 
-- [DEXP](https://github.com/royerlab/dexp) is a Python library designed for managing, processing, and visualizing light-sheet microscopy datasets. It is built on top of Napari, CuPy, Zarr, and DASK, and offers various specialized image processing functions, visualization functions, and dataset management functions. DEXP provides GPU acceleration via CuPy and has a fallback option for testing on small datasets. It also has a command line interface that allows non-coders to pipeline large processing jobs from raw data to fully rendered videos in MP4 format.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/napari-chatgpt"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/omega.jpg" width="420" alt="Omega"></a><br>
+<b><a href="https://github.com/royerlab/napari-chatgpt">Omega (napari-chatgpt)</a></b>: a conversational LLM agent inside napari that writes and runs image-analysis code, builds widgets, and fixes its own mistakes. It works with OpenAI, Anthropic, and Gemini models.<br>
+<sub><code>pip install napari-chatgpt</code> · 📄 <a href="https://doi.org/10.1038/s41592-024-02310-w">Nature Methods ’24</a> · 📝 <a href="https://doi.org/10.5281/zenodo.10828225">preprint</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/napari-mcp"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/napari-mcp.jpg" width="420" alt="napari-mcp"></a><br>
+<b><a href="https://github.com/royerlab/napari-mcp">napari-mcp</a></b>: an MCP server that lets Claude, ChatGPT, Cursor, and other AI assistants drive a live napari viewer.<br>
+<sub><a href="https://royerlab.github.io/napari-mcp/">docs</a> · <code>pip install napari-mcp</code></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/napari-segment-anything"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/sam.jpg" width="420" alt="napari-segment-anything"></a><br>
+<b><a href="https://github.com/royerlab/napari-segment-anything">napari-segment-anything</a></b>: Meta's Segment Anything (SAM) in napari. Click or box an object and get its mask in real time.<br>
+<sub><code>pip install napari-segment-anything</code></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/napari-segment-anything-2"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/sam2.jpg" width="420" alt="napari-segment-anything-2"></a><br>
+<b><a href="https://github.com/royerlab/napari-segment-anything-2">napari-segment-anything-2</a></b>: SAM 2 in napari, for promptable segmentation of images <i>and</i> videos.<br>
+<sub><code>pip install napari-segment-anything-2</code></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/litemind"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/litemind.png" width="420" alt="LiteMind"></a><br>
+<b><a href="https://github.com/royerlab/litemind">LiteMind</a></b>: one Python API over OpenAI, Anthropic, Gemini, and Ollama, plus an agent framework with tools, RAG, and multimodal inputs. Omega is built on it.<br>
+<sub><code>pip install litemind</code></sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
+</table>
 
-- [Cytoself](https://github.com/royerlab/cytoself) is a self-supervised platform for learning features of protein subcellular localization from microscopy images ([Kobayashi, et al](https://www.nature.com/articles/s41592-022-01541-z)). The representations derived from cytoself encapsulate highly specific features that can derive functional insights for proteins on the sole basis of their localization. Applying cytoself to images of endogenously labeled proteins from the recently released [OpenCell](https://opencell.czbiohub.org/) database creates a highly resolved protein localization atlas ([Cho, et al.](https://www.science.org/doi/10.1126/science.abi6983)).
+## ✨ Image restoration
 
-- [ZAF](https://github.com/royerlab/ZAF) (Zebrafish Automatic Feeder) is an open-source fully automatic daily feeding system for zebrafish, which provides a standardized amount of food to every tank, is cost-efficient and easy to build ([Lange et al.](https://elifesciences.org/articles/74234)). The advanced version, ZAF+, allows for the precise control of food distribution as a function of fish density per tank. The design is modular and can be scaled depending on user needs, and the system does not adversely affect zebrafish culture. Instructions for building both systems, from hardware and user interface to open-source python code, are provided.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/aydin"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/aydin.png" width="420" alt="Aydin"></a><br>
+<b><a href="https://github.com/royerlab/aydin">Aydin</a></b>: user-friendly, self-supervised, auto-tuned denoising for n-dimensional images, with a GUI, a CLI, and an API.<br>
+<sub><a href="https://royerlab.github.io/aydin/">docs</a> · <code>pip install aydin</code> · <a href="https://doi.org/10.5281/zenodo.5654826">cite</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/czbiohub-sf/noise2self"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/noise2self.jpg" width="420" alt="Noise2Self"></a><br>
+<b><a href="https://github.com/czbiohub-sf/noise2self">Noise2Self</a></b>: blind denoising by self-supervision. It needs no clean data, only noisy images. It is the theory behind Aydin.<br>
+<sub>📄 <a href="https://proceedings.mlr.press/v97/batson19a.html">ICML ’19</a> · 📝 <a href="https://arxiv.org/abs/1901.11365">preprint</a> · <a href="https://www.youtube.com/watch?v=WNNygnfM8wQ">talk</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/ssi-code"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/ssi.png" width="420" alt="SSI deconvolution"></a><br>
+<b><a href="https://github.com/royerlab/ssi-code">SSI</a></b>: deconvolution by noise-tolerant self-supervised inversion. It needs no signal prior, no noise estimate, and no clean training data.<br>
+<sub>📝 <a href="https://arxiv.org/abs/2006.06156">preprint</a></sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
+</table>
 
-- The [napari](https://github.com/napari) organization and repos were initially created by Loic when he started the project with [Juan Nunez Iglesias](https://github.com/jni). Loic is not currently an active maintainer of this project, napari has taken a bright life of its own and is maintained by a vibrant and talented team of core developpers, the best possible outcome.
+## 🔬 Microscopes & lab automation
 
-- [Noise2Self](https://github.com/czbiohub-sf/noise2self) is a self-supervised denoising method that does not require ground truth data. It is based on the idea that the same image corrupted by independent noise realizations can provide a training signal for a denoising neural network ([Batson & Royer](https://arxiv.org/abs/1901.11365), accepted at [ICML 2019](https://proceedings.mlr.press/v97/batson19a/batson19a.pdf)). Noise2Self provides high-quality denoising performance on various tasks, such as fluorescence microscopy datasets. The package includes a basic PyTorch implementation. Here is a [presentation](https://www.youtube.com/watch?v=WNNygnfM8wQ) by Josh (Batson) on Noise2Self.  Noise2Self and Noise2Void by the Jug Lab are essentially the same idea discovered independently. The main difference is that we generalized the concept to any multi-dimensional measurements, as exemplified in our BioRxiv preprint [Molecular Cross-Validation for Single-Cell RNA-seq](https://www.biorxiv.org/content/10.1101/786269v1). The ideas behind Noise2Self were further extended into a convenient and easy-to-use software package [Aydin](HTTP://aydin.app).
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/daxi"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/daxi.jpg" width="420" alt="DaXi"></a><br>
+<b><a href="https://github.com/royerlab/daxi">DaXi</a></b>: a high-resolution, large-volume, multi-view single-objective light-sheet microscope (450 nm × 2 µm over 3 × 0.8 × 0.3 mm). Blueprints and code.<br>
+<sub>📄 <a href="https://doi.org/10.1038/s41592-022-01417-2">Nature Methods ’22</a> · 📝 <a href="https://doi.org/10.1101/2020.09.22.309229">preprint</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/opensimview"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/opensimview.jpg" width="420" alt="OpenSimView"></a><br>
+<b><a href="https://github.com/royerlab/opensimview">OpenSimView</a></b>: everything you need to build a simultaneous multi-view light-sheet microscope: parts list, CAD, control software, and processing pipeline.<br>
+<sub><a href="https://github.com/royerlab/opensimview/wiki">build guide</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/ZAF"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/zaf.jpg" width="420" alt="ZAF"></a><br>
+<b><a href="https://github.com/royerlab/ZAF">ZAF</a></b>: the first open-source, fully automated zebrafish feeder. It is cheap, modular, and density-aware (ZAF+).<br>
+<sub>📄 <a href="https://doi.org/10.7554/eLife.74234">eLife ’21</a> · 📝 <a href="https://doi.org/10.1101/2021.04.28.441879">preprint</a></sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
+</table>
 
+## 💾 Big image data
 
-## About CZB SF
-[The Chan Zuckerberg Biohub San Francisco](https://czbiohub.org/sf) is a nonprofit research institute that aims to understand the mechanisms of diseases and develop new technologies to create effective therapies. The institute brings together the leading academic institutions in the San Francisco Bay Area with CZ Biohub's innovative team to catalyze impact and form partnerships that benefit people globally. We strive to make [our tools and technologies](https://www.czbiohub.org/tools/) available to scientists worldwide, free of charge.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/dexp"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/dexp.jpg" width="420" alt="DEXP"></a><br>
+<b><a href="https://github.com/royerlab/dexp">DEXP</a></b>: GPU-accelerated processing and rendering of light-sheet datasets (napari, CuPy, Zarr, Dask), from raw data to MP4 in a single command.<br>
+<sub><a href="https://royerlab.github.io/dexp">docs</a> · <code>pip install dexp</code></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/cuws"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/cuws.png" width="420" alt="CuWS"></a><br>
+<b><a href="https://github.com/royerlab/cuws">CuWS</a></b>: watershed segmentation from minima on the GPU (CuPy).<br>
+<sub><code>pip install cuws</code></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/softcopy"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/softcopy.png" width="420" alt="softcopy"></a><br>
+<b><a href="https://github.com/royerlab/softcopy">softcopy</a></b>: copies Zarr archives off a microscope <i>while they are still being acquired</i>, at low I/O priority.<br>
+<sub><code>pip install softcopy</code></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/czpeedy"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/czpeedy.png" width="420" alt="czpeedy"></a><br>
+<b><a href="https://github.com/royerlab/czpeedy">czpeedy</a></b>: benchmarks TensorStore specs (codec, chunking, compression) to find the fastest write settings for your machine and data.<br>
+<sub><code>pip install czpeedy</code></sub>
+</td>
+</tr>
+</table>
 
+## 🐟 Atlases & biology
 
-## Contact Us!
-The organization is maintained by [Loic Royer](https://github.com/royerloic) and [Jordao Bragantini](https://github.com/JoOkuma). Please contact Loic, Jordao, or other members of the team with your questions. If you have a bug report or question about one of our projects, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://zebrahub.org"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/zebrahub.jpg" width="420" alt="Zebrahub"></a><br>
+<b><a href="https://zebrahub.org">Zebrahub</a></b>: a multimodal atlas of zebrafish development that combines single-cell sequencing with light-sheet lineage tracking. Paper code: <a href="https://github.com/royerlab/zebrahub-paper-umap-3d">3D UMAPs</a>, <a href="https://github.com/royerlab/zebrahub-paper-hcr-analysis">HCR analysis</a>, <a href="https://github.com/royerlab/zebrahub-protocols">protocols</a>.<br>
+<sub><a href="https://zebrahub.org">atlas</a> · 📄 <a href="https://doi.org/10.1016/j.cell.2024.09.047">Cell ’24</a> · 📝 <a href="https://doi.org/10.1101/2023.03.06.531398">preprint</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/cytoself"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/cytoself.jpg" width="420" alt="cytoself"></a><br>
+<b><a href="https://github.com/royerlab/cytoself">cytoself</a></b>: self-supervised deep learning that maps protein subcellular localisation from images, applied to the <a href="https://opencell.czbiohub.org/">OpenCell</a> library.<br>
+<sub><code>pip install cytoself</code> · 📄 <a href="https://doi.org/10.1038/s41592-022-01541-z">Nature Methods ’22</a> · 📝 <a href="https://doi.org/10.1101/2021.03.29.437595">preprint</a></sub>
+</td>
+</tr>
+</table>
 
-Interested in working with us? Search our job openings [here](https://www.czbiohub.org/careers/).
+## 🧰 Utilities
 
-Latest news from the Royer Lab can be found on [Loic's twitter account](https://twitter.com/loicaroyer)
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/arbol"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/arbol.jpg" width="420" alt="arbol"></a><br>
+<b><a href="https://github.com/royerlab/arbol">arbol</a></b>: tree-structured, coloured, timed console printouts that follow the structure of your code. A drop-in for <code>print</code>.<br>
+<sub><code>pip install arbol</code></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/slurmkit"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/slurmkit.png" width="420" alt="slurmkit"></a><br>
+<b><a href="https://github.com/royerlab/slurmkit">slurmkit</a></b>: submit Python functions as SLURM jobs, with dependencies, in a few lines.<br>
+<sub><code>pip install git+https://github.com/royerlab/slurmkit</code></sub>
+</td>
+</tr>
+</table>
 
-## Notes
-Some repositories in this org predate Loic's joining CZB SF as group leader. 
-Other organisations have been created and in some cases still maintained by Loic or other members of Royer lab:
+---
 
-- The [ClearVolume](https://github.com/ClearVolume) organisation holds repositories created by Loic Royer in the context of the [ClearVolume paper](https://www.nature.com/articles/nmeth.3372) when he was a postdoc in the [Gene Myers lab](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader) at [MPI CBG](https://www.mpi-cbg.de/).
-- The [AutoPilot](https://github.com/MicroscopeAutoPilot) organisation holds repositories created by Loic Royer in the context of the [Autopilot paper](https://www.nature.com/articles/nbt.3708) when he was collaborating as a postdoc with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller) at [HHMI Janelia](https://www.janelia.org/).
+## 📚 Papers
 
+Published version first, then the preprint, which often has more detail.
 
+- **Luxar**: Royer L.A. (2026). *Luxar: Gaussian splatting for microscopy and scalable interactive web visualisation of multidimensional scientific data.* [📝 preprint (Zenodo)](https://doi.org/10.5281/zenodo.22912049)
+- **CellTrack-Bench**: Theodoro I., Bragantini J., Royer L.A. (2026). *CellTrack-Bench: Microscopic Cell Tracking Benchmark for Vision–Language Models.* [📝 arXiv](https://arxiv.org/abs/2610.31566)
+- **HOCT**: Bragantini J., Theodoro I., Royer L.A. (2026). *Higher-Order Cell Tracking Transformer.* [📝 arXiv](https://arxiv.org/abs/2607.11754)
+- **Ultrack**: Bragantini J. et al. (2025). *Ultrack: pushing the limits of cell tracking across biological scales.* **Nature Methods**. [📄 paper](https://doi.org/10.1038/s41592-025-02778-0) · [📝 bioRxiv](https://doi.org/10.1101/2024.09.02.610652)
+- **inTRACKtive**: Huijben T.A.P.M. et al. (2025). *inTRACKtive: a web-based tool for interactive cell tracking visualization.* **Nature Methods**. [📄 paper](https://doi.org/10.1038/s41592-025-02777-1) · [📝 bioRxiv](https://doi.org/10.1101/2024.10.18.618998)
+- **Ultrack algorithm**: Bragantini J., Lange M., Royer L.A. (2024). *Large-Scale Multi-Hypotheses Cell Tracking Using Ultrametric Contours Maps.* **ECCV 2024**. [📄 paper](https://doi.org/10.1007/978-3-031-72986-7_3) · [📝 arXiv](https://arxiv.org/abs/2308.04526)
+- **Zebrahub**: Lange M. et al. (2024). *A multimodal zebrafish developmental atlas reveals the state-transition dynamics of late-vertebrate pluripotent axial progenitors.* **Cell**. [📄 paper](https://doi.org/10.1016/j.cell.2024.09.047) · [📝 bioRxiv](https://doi.org/10.1101/2023.03.06.531398)
+- **Omega**: Royer L.A. (2024). *Omega: harnessing the power of large language models for bioimage analysis.* **Nature Methods**. [📄 paper](https://doi.org/10.1038/s41592-024-02310-w) · [📝 preprint (Zenodo)](https://doi.org/10.5281/zenodo.10828225)
+- **DaXi**: Yang B. et al. (2022). *DaXi: high-resolution, large imaging volume and multi-view single-objective light-sheet microscopy.* **Nature Methods**. [📄 paper](https://doi.org/10.1038/s41592-022-01417-2) · [📝 bioRxiv](https://doi.org/10.1101/2020.09.22.309229)
+- **cytoself**: Kobayashi H., Cheveralls K.C., Leonetti M.D., Royer L.A. (2022). *Self-supervised deep learning encodes high-resolution features of protein subcellular localization.* **Nature Methods**. [📄 paper](https://doi.org/10.1038/s41592-022-01541-z) · [📝 bioRxiv](https://doi.org/10.1101/2021.03.29.437595)
+- **ZAF**: Lange M. et al. (2021). *ZAF, the first open source fully automated feeder for aquatic facilities.* **eLife**. [📄 paper](https://doi.org/10.7554/eLife.74234) · [📝 bioRxiv](https://doi.org/10.1101/2021.04.28.441879)
+- **SSI**: Kobayashi H., Solak A.C., Batson J., Royer L.A. (2020). *Image Deconvolution via Noise-Tolerant Self-Supervised Inversion.* [📝 arXiv](https://arxiv.org/abs/2006.06156)
+- **Noise2Self**: Batson J., Royer L.A. (2019). *Noise2Self: Blind Denoising by Self-Supervision.* **ICML 2019**. [📄 paper](https://proceedings.mlr.press/v97/batson19a.html) · [📝 arXiv](https://arxiv.org/abs/1901.11365)
 
+All our preprints are also collected in [royerlab/preprints](https://github.com/royerlab/preprints).
+
+---
+
+## About napari
+
+The [napari](https://github.com/napari) organisation and repositories were created by Loic when he started the project with [Juan Nunez-Iglesias](https://github.com/jni). Loic is no longer an active maintainer: napari has taken on a bright life of its own and is maintained by a vibrant, talented team of core developers, the best possible outcome.
+
+## About CZ Biohub SF
+
+[The Chan Zuckerberg Biohub San Francisco](https://czbiohub.org/sf) is a nonprofit research institute that aims to understand the mechanisms of disease and develop new technologies that lead to effective therapies. It brings together leading academic institutions in the San Francisco Bay Area with Biohub's own team, and makes [its tools and technologies](https://www.czbiohub.org/tools/) available to scientists worldwide, free of charge.
+
+## Contact us
+
+The organisation is maintained by [Loic Royer](https://github.com/royerloic) and [Jordão Bragantini](https://github.com/JoOkuma). For a bug report or a question about a project, please [open an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) on that project.
+
+Interested in working with us? See our [job openings](https://www.czbiohub.org/careers/). Lab news is posted on [X (@loicaroyer)](https://x.com/loicaroyer) and [Bluesky (@loicaroyer.bsky.social)](https://bsky.app/profile/loicaroyer.bsky.social).
+
+## History
+
+Some repositories here predate Loic joining CZ Biohub SF as a group leader. Other organisations created by Loic during his postdoc years:
+
+- [ClearVolume](https://github.com/ClearVolume): real-time 3D visualisation for light-sheet microscopes ([Nature Methods 2015](https://www.nature.com/articles/nmeth.3372)), from the [Myers lab](https://www.mpi-cbg.de/research/researchgroups/currentgroups/gene-myers/group-leader) at [MPI-CBG](https://www.mpi-cbg.de/).
+- [AutoPilot](https://github.com/MicroscopeAutoPilot): adaptive light-sheet microscopy ([Nature Biotechnology 2016](https://www.nature.com/articles/nbt.3708)), in collaboration with [Philipp Keller](https://www.hhmi.org/scientists/philipp-j-keller) at [HHMI Janelia](https://www.janelia.org/).
