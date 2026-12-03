@@ -259,7 +259,7 @@ Published version first, then the preprint, which often has more detail.
 - **SSI**: Kobayashi H., Solak A.C., Batson J., Royer L.A. (2020). *Image Deconvolution via Noise-Tolerant Self-Supervised Inversion.* [📝 arXiv](https://arxiv.org/abs/2006.06156)
 - **Noise2Self**: Batson J., Royer L.A. (2019). *Noise2Self: Blind Denoising by Self-Supervision.* **ICML 2019**. [📄 paper](https://proceedings.mlr.press/v97/batson19a.html) · [📝 arXiv](https://arxiv.org/abs/1901.11365)
 
-The full list of our preprints (23 and counting), with PDF copies, is in [royerlab/preprints](https://github.com/royerlab/preprints).
+The full list of our preprints and workshop papers, with PDF copies, is in [royerlab/preprints](https://github.com/royerlab/preprints).
 
 ---
 
