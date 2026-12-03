@@ -208,6 +208,14 @@ This organisation is a satellite of the main [CZ Biohub SF organisation](https:/
 <sub><code>pip install cytoself</code> · 📄 <a href="https://doi.org/10.1038/s41592-022-01541-z">Nature Methods ’22</a> · 📝 <a href="https://doi.org/10.1101/2021.03.29.437595">preprint</a></sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/royerlab/tfm-perturbation"><img src="https://raw.githubusercontent.com/royerlab/.github/main/assets/tfm-perturbation.png" width="420" alt="tfm-perturbation"></a><br>
+<b><a href="https://github.com/royerlab/tfm-perturbation">tfm-perturbation</a></b>: tabular foundation models (TabICL, TabPFN) for predicting how cells respond to genetic perturbations, including in cell types never seen in training.<br>
+<sub><a href="https://github.com/royerlab/tfm-perturbation">repo</a></sub>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 ## 🧰 Utilities
